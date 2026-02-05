@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Analytics Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>📊 Student Performance Analytics</h2>
+    <p>Model Evaluation & Comparative Analysis</p>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <h4>Prediction Confidence</h4>
+      <div class="value">{{ percentage }}%</div>
+    </div>
+
+    <div class="kpi">
+      <h4>Final Result</h4>
+      <div class="value">{{ result }}</div>
+    </div>
+
+    <div class="kpi">
+      <h4>Model Accuracy</h4>
+      <div class="value">{{ accuracy }}%</div>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Confidence Chart -->
+    <div class="card">
+      <h4>Prediction Confidence</h4>
+      <canvas id="confidenceChart"></canvas>
+    </div>
+
+    <!-- Comparison Chart -->
+    <div class="card">
+      <h4>Student vs Class Average</h4>
+      <canvas id="comparisonChart"></canvas>
+    </div>
+
+  </div>
+
+  <br>
+  <a href="/">← Run Another Analysis</a>
+
+</div>
+
+<script>
+/* Confidence Doughnut */
+new Chart(document.getElementById('confidenceChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Confidence', 'Remaining'],
+    datasets: [{
+      data: [{{ percentage }}, {{ 100 - percentage }}],
+      backgroundColor: ['#3dd6c6', '#e5e7eb'],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    cutout: '70%'
+  }
+});
+
+/* Comparison Chart */
+new Chart(document.getElementById('comparisonChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Attendance', 'Internal', 'Assignment', 'GPA'],
+    datasets: [
+      {
+        label: 'Student',
+        data: [
+          {{ attendance }},
+          {{ internal }},
+          {{ assignment }},
+          {{ gpa * 10 }}
+        ],
+        backgroundColor: '#3dd6c6'
+      },
+      {
+        label: 'Class Average',
+        data: [
+          {{ avg_attendance }},
+          {{ avg_internal }},
+          {{ avg_assignment }},
+          {{ avg_gpa * 10 }}
+        ],
+        backgroundColor: '#94a3b8'
+      }
+    ]
+  },
+  options: {
+    animation: { duration: 1200 },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+</script>
+
+</body>
+</html>

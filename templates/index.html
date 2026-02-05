@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Performance Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>📊 Student Performance Analytics</h2>
+    <div class="toggle" onclick="toggleDark()">🌙</div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid">
+    <div class="kpi">
+      <h4>Total Students</h4>
+      <div class="value">1,248</div>
+    </div>
+    <div class="kpi">
+      <h4>Avg Attendance</h4>
+      <div class="value">76%</div>
+    </div>
+    <div class="kpi">
+      <h4>Pass Rate</h4>
+      <div class="value">68%</div>
+    </div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card" id="form-card">
+    <form action="/predict" method="post" onsubmit="showLoading()">
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Attendance (%)</label>
+          <input name="attendance" required>
+        </div>
+
+        <div class="field">
+          <label>Internal Marks</label>
+          <input name="internal" required>
+        </div>
+
+        <div class="field">
+          <label>Assignment Score</label>
+          <input name="assignment" required>
+        </div>
+
+        <div class="field">
+          <label>Previous GPA</label>
+          <input name="gpa" required>
+        </div>
+      </div>
+
+      <button type="submit">Generate Performance Report</button>
+    </form>
+  </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
